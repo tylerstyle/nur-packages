@@ -45,6 +45,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     homepage = "https://tergelius.de/matrix-rat/";
     changelog = "https://git.tergelius.de/tylerstyle/matrix-rat/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
+    # The release archive holds the browser build as made by matrix-rat's release workflow (wasm + JS).
+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
     platforms = lib.platforms.all;
   };
 })
